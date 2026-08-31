@@ -1,0 +1,40 @@
+# Environment
+.env
+
+# SSL / database certificates
+*.pem
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Local database
+db.sqlite3
+*.sqlite3
+
+# Django
+staticfiles/
+
+# IDE
+.vscode/
+
+.env
+*.pem
+
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+
+db.sqlite3
+*.sqlite3
+
+staticfiles/
+
+.vscode/
