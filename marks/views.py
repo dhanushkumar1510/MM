@@ -20,7 +20,9 @@ from .models import (
     ExternalExam,
     ExamAttempt,
 )
+import logging
 
+logger = logging.getLogger(__name__)
 
 User = get_user_model()
 
@@ -43,13 +45,18 @@ def api_test(request):
 
 @api_view(["POST"])
 def register(request):
+    serializer = RegisterSerializer(data=request.data)
 
-    serializer = RegisterSerializer(
-        data=request.data
-    )
+    if not serializer.is_valid():
+        return Response(
+            {
+                "success": False,
+                "errors": serializer.errors
+            },
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
-    if serializer.is_valid():
-
+    try:
         user = serializer.save()
 
         return Response(
@@ -65,15 +72,9 @@ def register(request):
             status=status.HTTP_201_CREATED
         )
 
-    return Response(
-        {
-            "success": False,
-            "errors": serializer.errors
-        },
-        status=status.HTTP_400_BAD_REQUEST
-    )
-
-
+    except Exception:
+        logger.exception("MEMORABLE MARKS REGISTRATION ERROR")
+        raise
 # =========================================================
 # LOGIN
 # =========================================================
