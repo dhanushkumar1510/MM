@@ -45,18 +45,25 @@ def api_test(request):
 
 @api_view(["POST"])
 def register(request):
-    serializer = RegisterSerializer(data=request.data)
-
-    if not serializer.is_valid():
-        return Response(
-            {
-                "success": False,
-                "errors": serializer.errors
-            },
-            status=status.HTTP_400_BAD_REQUEST
-        )
-
     try:
+        logger.info("Registration request received")
+
+        serializer = RegisterSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            logger.warning(
+                "Registration validation failed: %s",
+                serializer.errors
+            )
+
+            return Response(
+                {
+                    "success": False,
+                    "errors": serializer.errors
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
         user = serializer.save()
 
         return Response(
